@@ -1,0 +1,32 @@
+# docker-compose -f docker-compose-be.yml up -d
+  #docker compose -f docker-compose-be.yml up --build -d
+version: '3.8'
+
+services:
+  backend:                              #   backend:
+                                        #  image: juan321/springboot-sqls (esto de aqui reemplazaria al buil para utilizar una imagen aparte subida en dockerhub si se quiere utilizar de esta forma )     # cambiar por tu usuario de dockerhub
+    image: jazett/angel-ipdinamica-backend                            # el . en el build significa que va ejecutar y utilizar el docker file que este en la misma carpeta
+    container_name: angel-arenas-backend
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    environment:
+      - PORT=8080
+      - SERVER_URL=http://54.87.92.97:8080  #aqui colocarias la ip publica de tu instancia backend
+      - DATABASE_URL=jdbc:sqlserver://3.215.182.143:1433;databaseName=usuarios_db;encrypt=false;trustServerCertificate=true #para conexion a otra instancia externa reemplazar sqkserver-db por la ip publica de la otra instancia
+      - DATABASE_USERNAME=sa
+      - DATABASE_PASSWORD=Angel12345!
+      - DATABASE_DRIVER=com.microsoft.sqlserver.jdbc.SQLServerDriver
+        #networks: #Esto sirve para que se organizen mejor dos conetenedores en una misma red ya que el otro contenedor se conectaria a esta red
+      #- my-network
+
+      # CONSUMIR UNA RED EXISTENTE CREADA POR OTRO COMPOSE
+  #networks:
+    #my-network:
+      #external: true   # usa la red creada por el compose de la base de datos
+
+      # CREAR UNA RED EN ESTE COMPOSE PARA QUE SEA COMPARTIDA si se desea
+      #networks:
+      #  my-network:
+      #    name: my-network   # red compartida, visible desde ambos compose
+      #    driver: bridge

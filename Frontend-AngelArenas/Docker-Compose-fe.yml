@@ -1,0 +1,29 @@
+# docker-compose -f docker-compose-fe.yml up -d
+#docker compose -f docker-compose-fe.yml down
+#docker compose -f docker-compose-fe.yml up --build -d (vuelve a construir la imagen antes de levantar el contenedor)
+
+
+services:
+  frontend:
+    image: jazett/frontend-ipdinamico
+    container_name: angel-arenas-frontend
+    ports:
+      - "80:80"                         # Mapea puerto 80 del host al 80 del contenedor
+    restart: unless-stopped
+
+    # Si quieres usar una imagen pre-compilada de DockerHub:
+    # image: tu-usuario-dockerhub/angular-crud:latest reemplazando build por image y asegurándote de subir tu imagen a DockerHub previamente.
+
+    # OPCIÓN 1: Si tu backend está en otra instancia (máquina diferente)
+    # - BACKEND_URL=http://IP_PUBLICA_BACKEND:8080
+    # - BACKEND_URL=http://dominio.com:8080
+    #
+    # OPCIÓN 2: Si tu backend está en el mismo docker-compose
+    # - BACKEND_URL=http://backend:8080  (usa el nombre del servicio)
+    # networks:
+    #   - my-network
+
+# Descomenta si ambos (backend y frontend) están en el mismo docker-compose:
+# networks:
+#   my-network:
+#     driver: bridge

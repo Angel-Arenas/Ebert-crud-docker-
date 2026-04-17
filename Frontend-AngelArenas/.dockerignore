@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.angular/cache
+dist
+.vscode
+.idea
+*.md
+*.env
+.env.*
+.DS_Store
+coverage

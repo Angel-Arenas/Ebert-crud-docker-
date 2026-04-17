@@ -1,0 +1,40 @@
+server:
+  # Se agrega :8080 como respaldo si no existe la variable PORT
+  port: ${PORT:8080}
+  # Si necesitas esta propiedad para tu lógica interna, mantenla así:
+  url: ${SERVER_URL:}
+
+spring:
+  application:
+    name: AngelArenas
+
+  datasource:
+
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: ${DATABASE_DRIVER}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+        format_sql: true
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs #define si en el enviroment debe llevar /api
+  swagger-ui:
+    enabled: true
+    # En versiones recientes de SpringDoc, esto suele ser la ruta por defecto
+    path: /swagger-ui.html
+
+logging:
+  level:
+    # Asegúrate que el paquete coincida exactamente con tu estructura de carpetas
+    Vallegrande.edu.pe.AngelArenas: INFO
+    org.hibernate.SQL: DEBUG

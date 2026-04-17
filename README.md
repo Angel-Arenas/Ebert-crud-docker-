@@ -1,1 +1,12 @@
 # Ebert-crud-docker-
+Este es un manual técnico detallado, estructurado específicamente para un archivo README.md, cubriendo desde la construcción de imágenes hasta el despliegue en la nube y la configuración de red/seguridad.🏗️ Manual de Despliegue y Distribución (Docker & Cloud)Este documento detalla el flujo de trabajo para la contenerización, distribución en Docker Hub y la configuración de infraestructura necesaria para el proyecto AngelArenas.📦 1. Construcción y Distribución (Docker Hub)Para que las imágenes sean accesibles desde cualquier instancia o servidor, se deben versionar y subir a un repositorio central.Paso A: Login en Docker HubBashdocker login -u <TU_USUARIO_DOCKERHUB>
+Paso B: Construcción y EtiquetadoDesde la carpeta de cada componente (donde reside su respectivo Dockerfile):Bash# Construir imagen del Backend
+docker build -t <USUARIO>/backend-angelarenas:v1 .
+
+# Construir imagen del Frontend
+docker build -t <USUARIO>/frontend-angelarenas:v1 .
+Paso C: Subida al Repositorio (Push)Bashdocker push <USUARIO>/backend-angelarenas:v1
+docker push <USUARIO>/frontend-angelarenas:v1
+🛠️ 2. Orquestación con Docker ComposePara levantar todo el ecosistema (DB, Backend, Frontend) de forma local o en la instancia, se utiliza el archivo docker-compose.yml. Este comando automatiza la creación de redes y volúmenes.Bash# Levantar todos los servicios en segundo plano
+docker-compose up -d
+ 3. Configuración de Red e IPsPara asegurar la comunicación entre servicios y el acceso externo, se definieron los siguientes parámetros:Comunicación Interna (Docker Network)Se utiliza el Service Discovery de Docker.El Backend se conecta a la base de datos usando el nombre del servicio: sqlserver-db en lugar de una IP fija.Puerto Interno SQL: 1433.Comunicación Externa (Public IP)Para acceder desde el navegador, se utiliza la IP Pública de la instancia o localhost si es local.El Frontend apunta a la IP de la instancia para realizar peticiones al Backend.🛡️ 4. Reglas de Entrada (Firewall / Security Groups)Para que el tráfico llegue a los contenedores, se deben habilitar los siguientes puertos en el firewall de la instancia (AWS Security Groups, Azure NSG, o Google Cloud Firewall):ProtocoloPuertoOrigenDescripciónTCP80 / 30000.0.0.0/0Acceso Público al FrontendTCP80850.0.0.0/0Acceso a la API / SwaggerTCP1433Solo IP AdminGestión remota de SQL Server (Opcional)TCP22Solo IP AdminAcceso SSH a la instancia
